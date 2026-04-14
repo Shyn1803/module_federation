@@ -1,0 +1,72 @@
+{
+  "name": "inventory",
+  "version": "1.0.0",
+  "description": "Inventory PBC - Manages product stock and reservations in the checkout saga",
+  "api_routes": [
+    {
+      "method": "GET",
+      "path": "/inventory",
+      "description": "List all products with current stock levels"
+    },
+    {
+      "method": "POST",
+      "path": "/inventory/seed",
+      "description": "Seed sample products into inventory"
+    }
+  ],
+  "ui_ports": [
+    {
+      "name": "InventoryPanel",
+      "description": "Product inventory list with real-time stock levels",
+      "module_federation": {
+        "remote_name": "inventory_ui",
+        "exposed_module": "./InventoryPanel"
+      }
+    }
+  ],
+  "business_events": {
+    "produces": [
+      {
+        "event": "INVEN:STOCK_RESERVED",
+        "description": "Emitted when stock is successfully reserved for an order",
+        "payload": {
+          "orderId": "string",
+          "userId": "string",
+          "productId": "string",
+          "quantity": "number",
+          "totalAmount": "number"
+        }
+      },
+      {
+        "event": "INVEN:STOCK_FAILED",
+        "description": "Emitted when stock reservation fails due to insufficient quantity",
+        "payload": {
+          "orderId": "string",
+          "productId": "string",
+          "reason": "string"
+        }
+      },
+      {
+        "event": "INVEN:STOCK_RELEASED",
+        "description": "Emitted when reserved stock is released (compensating transaction)",
+        "payload": {
+          "orderId": "string",
+          "productId": "string",
+          "quantity": "number"
+        }
+      }
+    ],
+    "consumes": [
+      {
+        "event": "ORDER:ORDER_CREATED",
+        "description": "New order placed - attempt to reserve stock",
+        "handler": "on-order-created"
+      },
+      {
+        "event": "PAY:PAYMENT_FAILED",
+        "description": "Payment failed - release reserved stock (compensating action)",
+        "handler": "on-payment-failed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "order",
+  "version": "1.0.0",
+  "description": "Order PBC - Manages order lifecycle in the checkout saga",
+  "api_routes": [
+    {
+      "method": "POST",
+      "path": "/orders",
+      "description": "Create a new order, initiating the checkout saga"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/:id",
+      "description": "Retrieve order details and current status"
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "description": "List all orders"
+    }
+  ],
+  "ui_ports": [
+    {
+      "name": "OrderPanel",
+      "description": "Order creation form and order status dashboard",
+      "module_federation": {
+        "remote_name": "order_ui",
+        "exposed_module": "./OrderPanel"
+      }
+    }
+  ],
+  "business_events": {
+    "produces": [
+      {
+        "event": "ORDER:ORDER_CREATED",
+        "description": "Emitted when a new order is created with PENDING status",
+        "payload": {
+          "orderId": "string",
+          "userId": "string",
+          "productId": "string",
+          "quantity": "number",
+          "totalAmount": "number"
+        }
+      },
+      {
+        "event": "ORDER:ORDER_FAILED",
+        "description": "Emitted when order creation itself fails (validation, etc.)",
+        "payload": {
+          "orderId": "string",
+          "reason": "string"
+        }
+      }
+    ],
+    "consumes": [
+      {
+        "event": "PAY:PAYMENT_COMPLETED",
+        "description": "Payment succeeded - update order to COMPLETED",
+        "handler": "on-payment-completed"
+      },
+      {
+        "event": "INVEN:STOCK_FAILED",
+        "description": "Stock reservation failed - cancel order",
+        "handler": "on-stock-failed"
+      },
+      {
+        "event": "PAY:PAYMENT_FAILED",
+        "description": "Payment failed - cancel order",
+        "handler": "on-payment-failed"
+      }
+    ]
+  }
+}

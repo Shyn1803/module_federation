@@ -1,0 +1,26 @@
+{
+  "name": "auth",
+  "version": "1.0.0",
+  "description": "Auth PBC - User authentication, registration, and role management",
+  "api_routes": [
+    { "method": "POST", "path": "/auth/register", "description": "Register a new user" },
+    { "method": "POST", "path": "/auth/login", "description": "Login and receive JWT token" },
+    { "method": "GET", "path": "/auth/me", "description": "Get current user from JWT" },
+    { "method": "GET", "path": "/auth/users", "description": "List all users (admin only)" }
+  ],
+  "ui_ports": [
+    {
+      "name": "LoginForm",
+      "module_federation": { "remote_name": "auth_ui", "exposed_module": "./LoginForm" }
+    },
+    {
+      "name": "RegisterForm",
+      "module_federation": { "remote_name": "auth_ui", "exposed_module": "./RegisterForm" }
+    },
+    {
+      "name": "UserListPanel",
+      "module_federation": { "remote_name": "auth_ui", "exposed_module": "./UserListPanel" }
+    }
+  ],
+  "business_events": { "produces": [], "consumes": [] }
+}

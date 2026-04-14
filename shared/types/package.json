@@ -1,0 +1,7 @@
+{
+  "name": "@pbc/types",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/events.ts",
+  "types": "./src/events.ts"
+}

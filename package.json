@@ -1,0 +1,48 @@
+{
+  "name": "module_federation",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:shell": "pnpm --filter @pbc/shell dev",
+    "dev:order-ui": "pnpm --filter @pbc/order-ui dev",
+    "dev:inventory-ui": "pnpm --filter @pbc/inventory-ui dev",
+    "dev:payment-ui": "pnpm --filter @pbc/payment-ui dev",
+    "dev:order-api": "pnpm --filter @pbc/order-api dev",
+    "dev:inventory-api": "pnpm --filter @pbc/inventory-api dev",
+    "dev:payment-api": "pnpm --filter @pbc/payment-api dev",
+    "dev:apis": "pnpm exec tsx watch shared/event-bus/src/dev-server.ts",
+    "dev:uis": "pnpm --filter @pbc/*-ui --filter @pbc/shell dev",
+    "build": "pnpm -r build",
+    "install:all": "pnpm install"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["better-sqlite3", "esbuild"]
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "express": "^4.21.0",
+    "cors": "^2.8.5",
+    "drizzle-orm": "^0.39.0",
+    "@libsql/client": "^0.15.0",
+    "uuid": "^11.1.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "stripe": "^17.7.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@rsbuild/core": "2.0.0-beta.2",
+    "@rsbuild/plugin-react": "^1.4.5",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.7.2",
+    "tsx": "^4.19.0",
+    "@module-federation/rsbuild-plugin": "^2.3.2",
+    "drizzle-kit": "^0.30.0"
+  }
+}

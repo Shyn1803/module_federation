@@ -1,0 +1,64 @@
+{
+  "name": "payment",
+  "version": "1.0.0",
+  "description": "Payment PBC - Manages user wallets and payment transactions in the checkout saga",
+  "api_routes": [
+    {
+      "method": "GET",
+      "path": "/wallets/:userId",
+      "description": "Get wallet balance for a user"
+    },
+    {
+      "method": "GET",
+      "path": "/transactions",
+      "description": "List all transactions"
+    },
+    {
+      "method": "POST",
+      "path": "/wallets/seed",
+      "description": "Seed user wallets with initial balance"
+    }
+  ],
+  "ui_ports": [
+    {
+      "name": "PaymentPanel",
+      "description": "User wallet balance and transaction history",
+      "module_federation": {
+        "remote_name": "payment_ui",
+        "exposed_module": "./PaymentPanel"
+      }
+    }
+  ],
+  "business_events": {
+    "produces": [
+      {
+        "event": "PAY:PAYMENT_COMPLETED",
+        "description": "Emitted when payment is successfully processed",
+        "payload": {
+          "orderId": "string",
+          "userId": "string",
+          "amount": "number",
+          "transactionId": "string"
+        }
+      },
+      {
+        "event": "PAY:PAYMENT_FAILED",
+        "description": "Emitted when payment fails due to insufficient balance",
+        "payload": {
+          "orderId": "string",
+          "userId": "string",
+          "productId": "string",
+          "quantity": "number",
+          "reason": "string"
+        }
+      }
+    ],
+    "consumes": [
+      {
+        "event": "INVEN:STOCK_RESERVED",
+        "description": "Stock reserved successfully - attempt to deduct user balance",
+        "handler": "on-stock-reserved"
+      }
+    ]
+  }
+}

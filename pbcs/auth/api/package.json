@@ -1,0 +1,29 @@
+{
+  "name": "@pbc/auth-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@pbc/event-bus": "workspace:*",
+    "@pbc/types": "workspace:*",
+    "express": "^4.21.0",
+    "cors": "^2.8.5",
+    "drizzle-orm": "^0.39.0",
+    "@libsql/client": "^0.15.0",
+    "uuid": "^11.1.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/uuid": "^10.0.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.9",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.2"
+  }
+}
